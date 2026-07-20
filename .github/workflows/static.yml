@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>เคลิ้มแคมป์บ้านคา - จองที่พัก</title>
+
+<style>
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    background:#f4f4f4;
+
+    margin:0;
+
+}
+
+.container{
+
+    max-width:500px;
+
+    margin:30px auto;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:#2e7d32;
+
+}
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:5px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    box-sizing:border-box;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:25px;
+
+    border:none;
+
+    background:#2e7d32;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1b5e20;
+
+}
+
+.result{
+
+    margin-top:20px;
+
+    background:#e8f5e9;
+
+    padding:15px;
+
+    border-radius:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏕️ เคลิ้มแคมป์บ้านคา</h2>
+
+<label>วันที่เข้าพัก</label>
+
+<input type="date" id="checkin">
+
+<label>วันที่ออก</label>
+
+<input type="date" id="checkout">
+
+<label>ชื่อ-นามสกุล</label>
+
+<input type="text" id="name">
+
+<label>เบอร์โทร</label>
+
+<input type="tel" id="phone">
+
+<label>จำนวนผู้เข้าพัก</label>
+
+<input type="number" id="people" value="1" min="1">
+
+<button onclick="booking()">
+
+ยืนยันข้อมูล
+
+</button>
+
+<div class="result" id="result" style="display:none"></div>
+
+</div>
+
+<script>
+
+function booking(){
+
+let checkin=document.getElementById("checkin").value;
+
+let checkout=document.getElementById("checkout").value;
+
+let name=document.getElementById("name").value;
+
+let phone=document.getElementById("phone").value;
+
+let people=document.getElementById("people").value;
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+
+`
+
+<h3>ตรวจสอบข้อมูล</h3>
+
+ชื่อ : ${name}<br>
+
+เบอร์โทร : ${phone}<br>
+
+วันที่เข้าพัก : ${checkin}<br>
+
+วันที่ออก : ${checkout}<br>
+
+จำนวนผู้เข้าพัก : ${people} คน
+
+`;
+
+}
+
+</script>
+
+</body>
+
+</html>
